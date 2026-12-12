@@ -1,0 +1,13 @@
+asset,role,source,license,cost,status
+brick quarters / steel / 4 water frames / ground + ice + thin-ice tiles / frame / treads / dust,sprites,src/sprites2d.js procedural Canvas 2D (pre-rendered per cell × DPR × stage palette),project-authored,0,implemented
+tank hulls + turrets (player / basic / fast / heavy) / base + flag / item gems + labels / trees / spawn star,sprites,src/sprites2d.js procedural Canvas 2D,project-authored,0,implemented
+sparks / dots / debris / smoke / rings / flashes / score popups / tread + scorch decals / shell tracer embers + powder wisps / muzzle smoke,particles,src/render2d.js Canvas 2D paths on a pooled particle list (≤ 360) + half-resolution decal layer,project-authored,0,implemented
+joystick ring / knob / rim chevrons + breech-plate fire key (steel plate rivets brass shell burst + wave),touch UI,index.html inline SVG + style.css gradients and keyframes (breath / launch / burst / wave / recoil),project-authored,0,implemented
+WASD keycap cluster / Space bar (flare + ring + recoil) / P R M legend keycaps,desktop key HUD,index.html + style.css gradients and keyframes (recoil / flare / wave),project-authored,0,implemented
+stage palettes (dusk / ice / fort / night) and night darkness mask,theme,src/theme.js + render2d.js destination-out mask,project-authored,0,implemented
+Three.js r183 + bloom passes (src/render.js world.js tank.js fx.js textures.js camera.js three.js + vendor/),legacy 3D renderer,vendored from the local opengame checkout (node_modules/three@0.183.2),MIT (vendor/LICENSE-three.txt),0,unused by the 2D build — kept on disk unreferenced pending user decision (backup ~/.opengame/backups/steel-dawn-3d-2026-11-30.tgz)
+SFX (fire enemyFire brick steel hit boom item pickup freeze flare respawn spawn shield ice clank refreeze stageClear win lose ui),feedback sounds,src/audio.js WebAudio oscillators + noise,project-authored,0,implemented; audible acceptance pending
+BGM (dusk 128 Am / ice 104 D / fort 140 Em / night 92 Cm),music,src/audio.js WebAudio look-ahead scheduler,project-authored,0,implemented; audible acceptance pending
+Stage chips (level picker),intro / loss / win card level selector: number + stage name per level, current stage rimmed in gold,index.html #stages + client.js chip builder + style.css .stage rules,project-authored,0,implemented
+cover.png,gameplay cover,CDP headless harness frame of the first L1 kill three frames after the hit (tick 117: sparks spread + shock ring + muzzle ring on the player) — see verification.md,project gameplay capture,0 API generation cost,1280x720 (downscaled from 2560x1440)
+,multimodal asset routing,,user constraint: zero spend (no paid assets / sign-in / subscriptions),0,waived by user constraint; all visuals procedural

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes">
+<title>钢铁黎明 — 坦克大战</title><link rel="icon" href="./assets/icon.svg"><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="game" aria-label="坦克战场"></canvas>
+<div id="vignette" aria-hidden="true"></div>
+<header id="hud" aria-live="polite">
+  <div class="pill" id="stage"><b id="stage-name">第 1 关 · 黄昏训练场</b><small id="stage-sub">守住军旗，消灭 20 辆敌军</small></div>
+  <div class="pill" id="foes" aria-label="剩余敌军"></div>
+  <div class="pill right"><span id="lives">命 ×3</span><span id="score">000000</span><span id="power"></span></div>
+</header>
+<div id="buffs" aria-hidden="true"></div>
+<p id="toast" aria-live="polite"></p>
+<p id="loading">加载中…</p>
+<button id="mute" aria-label="声音">声音 开</button>
+<div id="pad" aria-hidden="true">
+  <div id="stickZone"></div>
+  <div id="stick"><div class="base"><i class="hl"></i><i class="dir d0" data-dir="0"></i><i class="dir d1" data-dir="1"></i><i class="dir d2" data-dir="2"></i><i class="dir d3" data-dir="3"></i><div class="knob"></div></div></div>
+  <div id="actions"><button id="pause" aria-label="暂停">Ⅱ</button>
+    <button id="fire" aria-label="开火">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <radialGradient id="plate" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#556075"/><stop offset=".5" stop-color="#2b303c"/><stop offset="1" stop-color="#12151b"/></radialGradient>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb040" stop-opacity=".85"/><stop offset=".6" stop-color="#ff8a30" stop-opacity=".35"/><stop offset="1" stop-color="#ff8a30" stop-opacity="0"/></radialGradient>
+          <linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#8a5a1c"/><stop offset=".3" stop-color="#f6dc8e"/><stop offset=".55" stop-color="#d9a844"/><stop offset="1" stop-color="#7a4c14"/></linearGradient>
+          <linearGradient id="brass2" x1="0" x2="1"><stop offset="0" stop-color="#5a3a12"/><stop offset=".35" stop-color="#b4842e"/><stop offset="1" stop-color="#4a2e0c"/></linearGradient>
+        </defs>
+        <circle class="rim" cx="50" cy="50" r="48" fill="url(#plate)" stroke="#77839a" stroke-width="1.6"/>
+        <g class="rivets" fill="#a3aec2">
+          <circle cx="50" cy="6.5" r="1.9"/><circle cx="81.7" cy="15.4" r="1.9"/><circle cx="93.5" cy="50" r="1.9"/><circle cx="81.7" cy="84.6" r="1.9"/><circle cx="50" cy="93.5" r="1.9"/><circle cx="18.3" cy="84.6" r="1.9"/><circle cx="6.5" cy="50" r="1.9"/><circle cx="18.3" cy="15.4" r="1.9"/>
+        </g>
+        <circle class="inner" cx="50" cy="50" r="37" fill="#171a21" stroke="#ffa040" stroke-opacity=".5" stroke-width="2"/>
+        <circle class="glow" cx="50" cy="50" r="31" fill="url(#glow)"/>
+        <g class="shell">
+          <path d="M50 18 C55.5 27 61 35 61 45 L61 70 L39 70 L39 45 C39 35 44.5 27 50 18 Z" fill="url(#brass)" stroke="#3a2408" stroke-width="1.2" stroke-linejoin="round"/>
+          <rect x="39" y="57" width="22" height="4" fill="#8a5a1c"/>
+          <rect x="36.5" y="70" width="27" height="8" rx="1.5" fill="url(#brass2)" stroke="#2a1806" stroke-width="1"/>
+          <path d="M45.5 31 C43.6 36.5 42.8 42 42.8 48 L42.8 66" fill="none" stroke="#fff6d8" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <i class="burst"></i><i class="wave"></i>
+    </button>
+  </div>
+</div>
+<div id="keys" aria-hidden="true">
+  <div class="move"><div class="grid"><i class="kcap" data-dir="0">W<small>↑</small></i><i class="kcap" data-dir="3">A<small>←</small></i><i class="kcap" data-dir="2">S<small>↓</small></i><i class="kcap" data-dir="1">D<small>→</small></i></div><span class="cap">移动 · WASD / 方向键</span></div>
+  <div class="act">
+    <div class="legend"><button class="kcap" id="kpause"><b>P</b>暂停</button><button class="kcap" id="krestart"><b>R</b>重来</button><button class="kcap" id="kmute"><b>M</b>静音</button></div>
+    <button id="space">开火<small>空格 · 按住连发</small><i class="flare"></i><i class="ring"></i></button>
+  </div>
+</div>
+<section id="card"><h1 id="card-title"></h1><p id="card-sub"></p><div id="stages" role="group" aria-label="选择关卡"></div><button id="start"></button></section>
+<script type="module" src="./client.js"></script>
+</body></html>
