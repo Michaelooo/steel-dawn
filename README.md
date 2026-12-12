@@ -28,7 +28,7 @@
 
 ## 实现方式
 
-本项目基于 OpenGame 工作流生成并迭代，纯静态前端实现，无打包构建步骤：
+本项目基于 [OpenGame](https://github.com/nexu-io/opengame) 工作流生成并迭代，纯静态前端实现，无打包构建步骤：
 
 - **逻辑与渲染分离**：`logic.js` 负责 30Hz 确定性游戏规则，`client.js` 与 `src/` 负责输入、画面渲染与特效
 - **程序化资源**：`src/sprites2d.js`、`src/textures.js` 生成画面素材，`src/audio.js` 使用 Web Audio API 实时合成音效与 BGM
